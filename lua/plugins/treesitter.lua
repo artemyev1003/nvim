@@ -5,20 +5,17 @@ return {
         event = "BufRead",
         branch = "main",
         build = ":TSUpdate",
-        ---@class TSConfig
-        opts = {
-            ensure_installed = {
-                "javascript",
-                "lua",
-                "python",
-                "vim",
-                "vimdoc",
-                "java",
-                "html",
-            },
-        },
-        config = function(_, opts)
-            require("nvim-treesitter").setup(opts)
+        config = function()
+            local parsers = { "javascript", "lua", "python", "vim", "vimdoc", "java", "html", "json"}
+            -- main branch has no ensure_installed; install parsers explicitly
+            require("nvim-treesitter").install(parsers)
+
+            -- main branch doesn't enable highlighting automatically
+            vim.api.nvim_create_autocmd("FileType", {
+                callback = function(ev)
+                    pcall(vim.treesitter.start, ev.buf)
+                end,
+            })
         end,
     },
     {

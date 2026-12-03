@@ -46,8 +46,16 @@ vim.api.nvim_create_autocmd('LspAttach', {
     keymap.set("n", "]d", function()
       vim.diagnostic.jump({ count = 1, float = true })
     end, opts)
+
     opts.desc = "Show documentation for what is under cursor"
-    keymap.set("n", "K", vim.lsp.buf.hover, opts)
+    keymap.set("n", "K", function()
+        vim.lsp.buf.hover({
+            border = "rounded",
+            max_width = math.floor(vim.o.columns * 0.6),
+            max_height = math.floor(vim.o.lines * 0.6),
+            title = " Documentation ",
+        })
+    end, opts)
 
     if client and client.name == 'jdtls' then
       vim.keymap.set('n', '<leader>co', function()

@@ -27,9 +27,6 @@ vim.keymap.set("i", '"', '""<Esc>ha')
 vim.keymap.set("i", "'", "''<Esc>ha")
 vim.keymap.set("i", "`", "``<Esc>ha")
 
--- Remove the built-in snippet jump mapping that defaults to <Tab>
--- vim.keymap.del('i', '<Tab>')
-
 -- vim.keymap.set('n', '<space>e', '<cmd>lua vim.diagnostic.open_float()<CR>')
 vim.keymap.set('n', '<leader>br', ":exe ':silent !open -a /Applications/Google\\ Chrome.app %'<CR>", { silent = true })
 
